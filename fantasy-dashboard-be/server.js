@@ -1,4 +1,4 @@
-// server.js
+require('dotenv').config();
 const express = require('express');
 const axios = require('axios');
 const cors = require('cors');
@@ -7,15 +7,21 @@ const app = express();
 const PORT = 3001;
 
 app.use(cors());
-app.use(express.json()); 
-
+app.use(express.json());
+console.log('LEAGUE_ID:', process.env.LEAGUE_ID);
+console.log('ESPN_S2:', process.env.ESPN_S2);
+console.log('SWID:', process.env.SWID);
+//const year = req.query.year || '2024';
 app.get('/api/standings', async (req, res) => {
   try {
-    const response = await axios.get('https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2019/segments/0/leagues/77506425?view=mTeam&view=mStandings', {
-      headers: {
-        'Cookie': 'espn_s2=AEAFF842KXxTWQViCLS8varX%2B14IVgINJHRPU7ALAwnN4v2tx8ogf9LYm0MRJhvuhidHl7JZqkB%2BNVHZsY6QrRsPGmo58G5dlt6UW%2B3KDCj%2B3ZN4lCcD8bX530vHVjQVlx6XlatnjN%2F19seSXnLrrWMi1ZpmVrF%2BdFT%2FiL1qQeEjh74BUyeFKuETYRiKFYk9riHpRJVvSARgVR8z0vKXys5BNuN0XpAQ89u7vgcifPEqkMToGb7%2FpEhDQLPHXTIflOTVrZfDgMiQyhxnP5N%2FA2MD0wCBUK8vL3hcQPLfzedlW%2B4OX%2FpK9GZLASBpWEDGpZk%3D;SWID=F8319A2A-C378-4F80-927F-149E8D94CFE4'
+    const response = await axios.get(
+      `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2019/segments/0/leagues/${process.env.LEAGUE_ID}?view=mTeam&view=mStandings`,
+      {
+        headers: {
+          Cookie: `espn_s2=${process.env.ESPN_S2};SWID=${process.env.SWID}`,
+        },
       }
-    });
+    );
 
     res.json(response.data);
   } catch (error) {
