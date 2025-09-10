@@ -20,29 +20,92 @@
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
       crossorigin="anonymous"
     ></script>
+    <link rel="stylesheet" href="./public/css/style.css" />
 
     <script defer src="script.js"></script>
   </head>
-  <body>
-    <div class="dropdown">
-      <button
-        class="btn btn-secondary dropdown-toggle"
-        type="button"
-        data-bs-toggle="dropdown"
-        aria-expanded="false"
-      >
-        Dropdown button
-      </button>
-      <ul id="seasonSelect" class="dropdown-menu">
-        <li><a class="dropdown-item" href="#">2019</a></li>
-        <li><a class="dropdown-item" href="#">2020</a></li>
-        <li><a class="dropdown-item" href="#">2021</a></li>
-        <li><a class="dropdown-item" href="#">2022</a></li>
-        <li><a class="dropdown-item" href="#">2023</a></li>
-        <li><a class="dropdown-item" href="#">2024</a></li>
-      </ul>
+  <body class="bg-dark text-white">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Navbar</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="/">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./SeasonRankings.html"
+                >Season Standings</a
+              >
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Season Rankings
+              </a>
+              <ul id="" class="dropdown-menu">
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="#">Something else here</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <!-- <form class="d-flex" role="search">
+            <input
+              class="form-control me-2"
+              type="search"
+              placeholder="Search"
+              aria-label="Search"
+            />
+            <button class="btn btn-outline-success" type="submit">
+              Search
+            </button>
+          </form> -->
+        </div>
+      </div>
+    </nav>
+
+    <div class="table-header">
+      <h1>Season Standings</h1>
+
+      <div class="dropdown">
+        <button
+          class="btn btn-secondary dropdown-toggle"
+          type="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          Select Year
+        </button>
+        <ul id="seasonSelect" class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">2019</a></li>
+          <li><a class="dropdown-item" href="#">2020</a></li>
+          <li><a class="dropdown-item" href="#">2021</a></li>
+          <li><a class="dropdown-item" href="#">2022</a></li>
+          <li><a class="dropdown-item" href="#">2023</a></li>
+          <li><a class="dropdown-item" href="#">2024</a></li>
+        </ul>
+      </div>
+      <h2 id="yearHeader">Year</h2>
     </div>
-    <table id="standingsTable">
+    <table class="table table-dark" id="standingsTable">
       <thead>
         <tr>
           <th>Ranking</th>
